@@ -1,73 +1,46 @@
-# Welcome to your Lovable project
+# Password Strength Lite
 
-## Project info
+Application web simple d'analyse de force de mot de passe pour niveau débutant (1ère année cycle ingénieur).
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Comment lancer
 
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+L'application sera accessible à l'adresse affichée dans le terminal (généralement http://localhost:5173).
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Fonctionnalités
 
-**Use GitHub Codespaces**
+- Score de 0 à 100
+- Niveau de sécurité (Très faible / Faible / Moyen / Fort)
+- Détection de patterns (suites, répétitions, dates, prénoms, mots courants, leet speak)
+- Estimation de temps de craquage (pédagogique)
+- Suggestions personnalisées
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## ⚠️ Avertissement
 
-## What technologies are used for this project?
+Les estimations de temps de craquage sont **pédagogiques** et simplifiées. Dans la réalité, le temps dépend de nombreux facteurs :
+- Les protections du service (limitation de tentatives, captcha, blocage de compte)
+- Le type de hash utilisé pour stocker le mot de passe
+- La puissance du matériel de l'attaquant
+- Les techniques d'attaque utilisées (dictionnaires, rainbow tables, GPU)
 
-This project is built with:
+## Qu'est-ce que l'entropie ?
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
+L'**entropie** mesure le degré d'imprévisibilité d'un mot de passe, exprimée en **bits**. Plus l'entropie est élevée, plus le mot de passe est difficile à deviner.
+
+- **Entropie brute** = longueur × log₂(taille du jeu de caractères)
+  - Exemple : un mot de passe de 8 caractères utilisant minuscules + majuscules + chiffres (62 caractères possibles) a une entropie brute de 8 × log₂(62) ≈ 47.6 bits
+
+- **Entropie effective** = entropie brute - pénalités pour patterns détectés
+  - Les patterns prévisibles (123, abc, dates, mots courants) réduisent l'entropie effective car ils facilitent les attaques par dictionnaire.
+
+Un mot de passe avec 60+ bits d'entropie effective est considéré comme fort.
+
+## Technologies
+
+- React + Vite
 - Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+- Lucide React (icônes)
