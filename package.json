@@ -1,7 +1,8 @@
 {
-  "name": "vite_react_shadcn_ts",
+  "name": "password-guardian",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Analyseur pédagogique de robustesse de mot de passe",
   "type": "module",
   "scripts": {
     "dev": "vite",
